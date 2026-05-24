@@ -1,0 +1,111 @@
+server:
+  applicationConnectors:
+    - type: http
+      port: 8080
+  adminConnectors:
+    - type: http
+      port: 8081
+
+logging:
+  level: INFO
+  loggers:
+    com.firstclub.membership: DEBUG
+
+membershipCatalog:
+  defaultTier: STANDARD
+  plans:
+    - id: plan-monthly
+      planType: MONTHLY
+      price: 299.00
+      displayName: Monthly Membership
+      description: Flexible monthly subscription with full tier benefits
+    - id: plan-quarterly
+      planType: QUARTERLY
+      price: 799.00
+      displayName: Quarterly Membership
+      description: Save with a 3-month commitment
+    - id: plan-yearly
+      planType: YEARLY
+      price: 2499.00
+      displayName: Yearly Membership
+      description: Best value with a 12-month subscription
+
+  tiers:
+    - name: STANDARD
+      displayName: Standard
+      benefits: []
+      criteria:
+        minOrderCount: 0
+        minMonthlyOrderValue: 0
+      allowedCohorts:
+        - DEFAULT
+        - NEW_USER
+        - LOYAL
+        - VIP
+        - PREMIUM
+
+    - name: SILVER
+      displayName: Silver
+      benefits:
+        - type: FREE_DELIVERY
+          description: Free delivery on orders above ₹499
+          value: "499"
+        - type: EXTRA_DISCOUNT_PERCENT
+          description: 5% extra discount on groceries
+          value: "5"
+      criteria:
+        minOrderCount: 0
+        minMonthlyOrderValue: 0
+      allowedCohorts:
+        - DEFAULT
+        - NEW_USER
+
+    - name: GOLD
+      displayName: Gold
+      benefits:
+        - type: FREE_DELIVERY
+          description: Free delivery on all eligible orders
+          value: "0"
+        - type: EXTRA_DISCOUNT_PERCENT
+          description: 10% extra discount on selected categories
+          value: "10"
+        - type: EXCLUSIVE_DEALS
+          description: Access to member-only deals
+          value: "true"
+        - type: EARLY_SALE_ACCESS
+          description: Early access to seasonal sales
+          value: "24h"
+      criteria:
+        minOrderCount: 5
+        minMonthlyOrderValue: 5000.00
+      allowedCohorts:
+        - LOYAL
+        - DEFAULT
+
+    - name: PLATINUM
+      displayName: Platinum
+      benefits:
+        - type: FREE_DELIVERY
+          description: Unlimited free express delivery
+          value: "0"
+        - type: EXTRA_DISCOUNT_PERCENT
+          description: 15% extra discount on premium categories
+          value: "15"
+        - type: EXCLUSIVE_DEALS
+          description: Exclusive platinum-only deals
+          value: "true"
+        - type: EARLY_SALE_ACCESS
+          description: 48h early access to all sales
+          value: "48h"
+        - type: PRIORITY_SUPPORT
+          description: Priority customer support
+          value: "true"
+        - type: EXCLUSIVE_COUPONS
+          description: Monthly exclusive coupon pack
+          value: "3"
+      criteria:
+        minOrderCount: 15
+        minMonthlyOrderValue: 15000.00
+      allowedCohorts:
+        - VIP
+        - PREMIUM
